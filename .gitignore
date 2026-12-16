@@ -1,0 +1,10 @@
+# The core idea of .gitignore: Only commit codes and notes
+
+# ChatGPT编写的软件工程基础文档
+Software Engineering/
+
+# 编辑器
+.vscode/
+
+# 编译出的.exe
+*.exe
