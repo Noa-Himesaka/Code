@@ -21,8 +21,7 @@ int main(){
     int num = 0;
     for(int i = 2;i <= n;i++){
         if(n % i == 0 && Prime(i) == true){
-            factor[num] = i;
-            num++;
+            factor[num++] = i;
             n = n / i;
             i = 2;
         }
