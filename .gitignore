@@ -8,3 +8,6 @@ Software Engineering/
 
 # 编译出的.exe
 *.exe
+
+# 临时笔记文档
+*.txt
