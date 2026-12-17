@@ -104,3 +104,75 @@ int cmp(const void *a,const void *b){
 ---
 
 ## /2025Spring_change major to computer science
+
+| 【2025年春真题】 | 输入&输出 |
+| --- | --- |
+| 分数加减：输入a/b@c/d，@是+或-，abcd为数字，输出分数加减运算的结果。提示: scanf("%d/%d%c%d/%d",&a,&b,&signal,&c,&d); | 输入：1/100+3/100 输出：1/25 |
+| 数的拆分：a₁＝1，a₂＝2，an＝an-1+an-2<br>输入一个N，是否存在i，j，k，使得N＝ai+aj+ak，0<i<j<k，不可拆分则输出-1。<br>注: 有多种组合时，输出ai最小的一种，ai都相同时，输出aj最小的一种 | 输入：100 输出：100=3+8+89 |
+| 版本号：版本号是由被.分开的修订号组成，修订号可能有多位数字，可能包含前导零，每个版本号至少包含一个修订号且＜65535，比较版本号，从左往右比较修订号，输出＞＝＜的个数 | 输入：<br>2<br>1.1 2.1<br>1.1 1.1.1 输出：0 0 2 |
+| 毕业合影：同学对称排序，高的中间，矮的两边，左右两边对称位置要求左边不比右边高，身高若相同，左边名字的字典序也要不比右边高 | 输入：<br>3<br>Zhang 170<br>Li 182<br>Wang 170 输出：<br>(Wang,170)(Li,182)(Zhang,170) |
+
+- `No1.c`
+  1. Progress: `GCD()`函数背下来了
+
+```C
+
+int GCD(int a, int b){
+    while(b != 0){
+        int t = a % b;
+        a = b;
+        b = t;
+    }
+    return a;
+}
+```
+
+- `No2.c`
+
+- `No3.c`
+  1. Progress: char二维数组的动态构建是成功的(使用`buf[100005]`作为输入的缓冲数组); 使用``- '0'``作为字符 -> 数字的转化
+
+```C
+
+char buf[100005];
+char **left = (char**)malloc(n * sizeof(char*));
+char **right = (char**)malloc(n * sizeof(char*));
+for(int i = 0;i < n;i++){
+    scanf("%s",buf);
+    left[i] = (char*)malloc((strlen(buf) + 1) * sizeof(char));
+    strcpy(left[i],buf);
+    buf[0] = '\0';
+    scanf("%s",buf);
+    right[i] = (char*)malloc((strlen(buf) + 1) * sizeof(char));
+    strcpy(right[i],buf);
+}
+```
+  2. Drawback: for循环的停止条件没搞懂, 应该独立bool一个flag判断字符串处理结束后是否出结果
+
+
+- `No4.c`
+  1. Progress: 定义struct结构与struct结构中的cmp函数正确, 这个经验值得背下来, 其中还运用到了新学的`strcmp(x,y)`; 在 **对称排序中, 我们先输出偶数下标的数据, 再输出奇数的** , 有效解决了正常对称排序的问题
+
+```C
+
+typedef struct student{
+    char name[100];
+    int height;
+} Student;
+
+
+int cmp(const void *a,const void *b){
+    const Student *x = (const Student*)a;
+    const Student *y = (const Student*)b;
+    if(x->height == y->height){
+        return strcmp(x->name,y->name);
+    }
+    else{
+        return (x->height > y->height) - (x->height < y->height);
+    }
+}
+
+qsort(people,n,sizeof(Student),cmp);
+```
+
+  2. Drawback: 栈内存中用于name的个数(原先是)100005 * 100005, 超过10G, 应限制name数组长度

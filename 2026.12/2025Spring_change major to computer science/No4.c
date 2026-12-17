@@ -8,7 +8,7 @@ typedef struct student{
 } Student;
 
 
-int cmp(const void *a,const void *b){   //-----------------------//
+int cmp(const void *a,const void *b){
     const Student *x = (const Student*)a;
     const Student *y = (const Student*)b;
     if(x->height == y->height){

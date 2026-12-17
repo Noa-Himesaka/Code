@@ -40,7 +40,7 @@ int main(){
                 break;
             }
         }
-        if(flag == false){ //-----------------------//
+        if(flag == false){
             if(strlen(left[i]) == strlen(right[i])){
                 equ++;
             }
@@ -53,5 +53,13 @@ int main(){
         }
     }
     printf("%d%c%d%c%d",big,' ',equ,' ',lit);
+    
+    for(int i = 0;i < n;i++){
+        free(left[i]);
+        free(right[i]);
+    }
+    free(left);
+    free(right);
+    
     return 0;
 }

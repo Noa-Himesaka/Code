@@ -1,7 +1,7 @@
 #include <stdio.h>
 
-int GCD(int a, int b){                 //-----------------------//
-    while(b != 0) {
+int GCD(int a, int b){
+    while(b != 0){
         int t = a % b;
         a = b;
         b = t;
